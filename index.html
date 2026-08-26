@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16233d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fournitures">
+<title>Fournitures — rentrée 2026</title>
+<style>
+:root{--ink:#16233d;--paper:#fff;--rule:#d7e0f2;--red:#d64545;--grey:#8a93a5;--accent:#16233d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#f2f4f9;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);
+ color:var(--ink);font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);padding:12px 16px 0;padding-top:calc(12px + env(safe-area-inset-top))}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:700}
+h1{margin:2px 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:29px;line-height:1}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#39a06a}
+.dot.off{background:var(--red)}.dot.saving{background:#e0a300}.dot.loading{background:var(--grey)}
+.menu-btn{border:none;background:none;font-size:22px;color:var(--grey);cursor:pointer;line-height:1;padding:0 4px}
+.menu{position:absolute;right:12px;top:54px;background:#fff;border:1px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(20,30,60,.16)}
+.menu button{display:block;width:100%;text-align:left;padding:12px 16px;border:none;background:none;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.tab{flex:1;min-width:74px;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:7px 6px;cursor:pointer;text-align:center}
+.tab.on{background:var(--c);border-color:var(--c)}
+.tab-n{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.tab-s{display:block;font-size:10px;color:var(--grey);letter-spacing:.04em}
+.tab.on .tab-n,.tab.on .tab-s{color:#fff}
+.bar{height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);transition:width .25s ease}
+.count{display:flex;align-items:center;gap:10px;padding:8px 0 10px;font-size:13px;color:var(--grey)}
+.count strong{font-size:16px;color:var(--ink)}
+.link{border:none;background:none;color:var(--accent);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+main{padding:16px 12px 0;max-width:640px;margin:0 auto}
+.card{background:var(--paper);border-radius:14px;padding:6px 14px 12px;margin-bottom:14px;box-shadow:0 1px 0 rgba(22,35,61,.1);border-left:3px solid var(--red)}
+.card.faded{opacity:.72}
+.card h2{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:800}
+.tally{margin-left:auto;font-size:11px;letter-spacing:0;color:var(--ink);background:#eef1f8;border-radius:20px;padding:2px 8px}
+.sec-note{margin:0 0 8px;font-size:12px;color:var(--grey);line-height:1.45}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-top:1px solid #eef1f7}
+.row:first-child{border-top:none}
+.box{flex:none;width:27px;height:27px;margin-top:1px;border:1.5px solid #c3cbdb;border-radius:8px;background:#fff;cursor:pointer;font-size:15px;line-height:1;color:#fff;padding:0}
+.box.on{background:#2f9e63;border-color:#2f9e63}
+.body{flex:1;cursor:pointer}
+.lbl{font-size:15px;line-height:1.35}
+.row.done .lbl{color:var(--grey);text-decoration:line-through;text-decoration-color:var(--red)}
+.qty{display:inline-block;min-width:20px;margin-right:6px;padding:1px 5px;border-radius:6px;background:#eef1f8;font-size:12px;font-weight:800;text-align:center}
+.pill{margin-left:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border:1px solid var(--rule);border-radius:20px;padding:1px 6px}
+.note{font-size:12px;color:var(--grey);line-height:1.45;margin-top:3px}
+.kids{display:flex;gap:3px;flex:none;padding-top:3px}
+.kid{width:19px;height:19px;border-radius:50%;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.have-btn{flex:none;border:1px solid var(--rule);background:#fff;border-radius:8px;color:var(--grey);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:6px 7px;cursor:pointer}
+.info{border-top:1px solid #eef1f7;padding:10px 0 2px}
+.info-t{font-size:13px;font-weight:700}
+.info-n{font-size:12px;color:var(--grey);line-height:1.5;margin-top:3px}
+.add{display:flex;gap:8px;margin:4px 14px 16px;max-width:612px}
+.add input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:10px;padding:11px 12px;font-size:16px;background:#fff;color:var(--ink)}
+.add button{border:none;background:var(--ink);color:#fff;border-radius:10px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer}
+.foot{font-size:11.5px;color:var(--grey);line-height:1.6;margin:0 16px 28px;max-width:612px}
+@media(min-width:640px){h1{font-size:34px}.add,.foot{margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-top">
+    <div>
+      <div class="eyebrow">Saint-Esprit · rentrée 2026</div>
+      <h1>La liste</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="dot loading" id="dot"></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Options">···</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+  <div class="count" id="count"></div>
+  <div class="menu" id="menu" hidden>
+    <button data-menu="uncheck">Tout décocher</button>
+    <button data-menu="clearhave">Vider « déjà à la maison »</button>
+    <button data-menu="reset">Repartir de zéro</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="add">
+  <input id="draft" placeholder="Ajouter un article…" autocomplete="off">
+  <button id="addBtn">Ajouter</button>
+</div>
+<p class="foot">Appuyez sur la ligne pour la cocher en rayon. Le bouton <b>déjà</b> range l'article dans « déjà à la maison ». Tout est partagé en direct entre les deux téléphones.</p>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://ugrzvirjnsvtlgdmfjhg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RUBurEHjYaPj6iXrx-M4FQ_QIEV7xWS';
+const ROW_ID = 'rentree2026';
+
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const CLIENT = Math.random().toString(36).slice(2);
+
+/* ---------- icône + manifest (installation sur l'écran d'accueil) ---------- */
+const icon = 'data:image/svg+xml,' + encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#16233d"/><rect x="96" y="86" width="320" height="340" rx="24" fill="#fff"/><rect x="128" y="86" width="10" height="340" fill="#d64545"/><g stroke="#16233d" stroke-width="22" stroke-linecap="round" fill="none"><path d="M186 190l30 30 60-64"/><path d="M186 300l30 30 60-64"/></g><rect x="300" y="196" width="72" height="16" rx="8" fill="#d7e0f2"/><rect x="300" y="306" width="72" height="16" rx="8" fill="#d7e0f2"/></svg>');
+const manifest = { name:'Fournitures scolaires', short_name:'Fournitures', start_url:'.', scope:'.', display:'standalone',
+  background_color:'#f2f4f9', theme_color:'#16233d', icons:[{src:icon, sizes:'any', type:'image/svg+xml', purpose:'any'}] };
+const mlink = document.createElement('link');
+mlink.rel = 'manifest';
+mlink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'}));
+document.head.appendChild(mlink);
+const alink = document.createElement('link');
+alink.rel = 'apple-touch-icon'; alink.href = icon;
+document.head.appendChild(alink);
+
+/* ---------- données ---------- */
+const it = (id,label,o={}) => ({id,label,qty:1,rayon:'divers',...o});
+const RAYONS = [['cahiers','Cahiers & carnets'],['classement','Classeurs & rangement'],['feuilles','Feuilles & papiers'],['ecriture','Écriture & trousse'],['geometrie','Géométrie'],['arts','Dessin & arts plastiques'],['sport','Sport & tenue'],['divers','Divers']];
+
+const KIDS = [
+{key:'emma',name:'Emma',classe:'2nde',initial:'E',color:'#B0206A',sections:[
+ {title:'La calculatrice',items:[
+  it('e-calc','Calculatrice graphique programmable, mode examen',{note:"NumWorks 77 € · TI-82 Advanced Python 52 € · TI-83 Premium CE Python 73 € (avec adaptateur mural 78 €). Commande groupée jusqu'au 9 septembre, livrée au lycée courant septembre. Si Emma en a déjà une, l'apporter dès la rentrée pour la faire valider par le prof de maths."})]},
+ {title:'Labo & EPS',items:[
+  it('e-blouse','Blouse blanche en coton, marquée à son nom',{rayon:'sport',merge:'blouse',note:'Obligatoire en SVT et physique. Lentilles interdites au labo : prévoir les lunettes.'}),
+  it('e-tshirt','Tee-shirt EPS Saint-Esprit (blanc, lycée)',{rayon:'sport',note:'Vendu au lycée 10 € dès la première semaine — rien à acheter en magasin.'}),
+  it('e-short','Short de sport uni, marqué à son nom',{rayon:'sport',merge:'short'}),
+  it('e-sac','Sac de sport',{rayon:'sport',merge:'sac-sport'}),
+  it('e-gourde','Gourde personnelle',{rayon:'sport',merge:'gourde',note:'Obligatoire.'}),
+  it('e-training','Paire de training',{rayon:'sport',merge:'training'})]},
+ {title:'Fournitures libres — suggestions',note:'Le lycée laisse le reste à la libre appréciation. Voici la base habituelle en seconde.',items:[
+  it('e-agenda','Agenda',{merge:'agenda',sugg:true}),
+  it('e-classeurs','Grands classeurs souples',{qty:2,rayon:'classement',sugg:true}),
+  it('e-interc',"Jeux d'intercalaires",{qty:2,rayon:'classement',sugg:true}),
+  it('e-copies','Copies simples grand format, grands carreaux',{rayon:'feuilles',sugg:true}),
+  it('e-copiesd','Copies doubles grand format, grands carreaux',{rayon:'feuilles',sugg:true}),
+  it('e-pochettes','Pochettes plastiques perforées',{rayon:'classement',sugg:true}),
+  it('e-trousse','Trousse : stylos 4 couleurs, crayon, gomme, colle, ciseaux',{rayon:'ecriture',sugg:true}),
+  it('e-surli','Surligneurs',{rayon:'ecriture',merge:'surligneurs',sugg:true})]},
+ {title:'Bon à savoir',items:[
+  it('e-i1','Carte Génération #HDF — 100 € pour la seconde',{info:true,note:'Demande sur generation.hautsdefrance.fr. Carte obligatoire le jour de la rentrée pour récupérer les manuels, et à ne pas dépenser ailleurs avant.'}),
+  it('e-i2','Carte Pass Pass',{info:true,note:'Sur corolis.fr — transports urbains gratuits lors des sorties scolaires, pour les moins de 19 ans.'}),
+  it('e-i3','Fichiers et cahiers de TP',{info:true,note:"Fournis par l'établissement et facturés. Rien à acheter."}),
+  it('e-i4',"Lectures d'été — rien à acheter",{info:true,note:'Œuvres étudiées en classe avec Mme Kara : Lorenzaccio (Musset), Roberto Zucco (Koltès), Thérèse Raquin (Zola), Un Barrage contre le Pacifique (Duras).'})]}
+]},
+{key:'paul',name:'Paul',classe:'5ᵉ',initial:'P',color:'#1E6FBF',sections:[
+ {title:'Fournitures communes',items:[
+  it('p-agenda','Agenda',{merge:'agenda'}),
+  it('p-gomme','Gomme blanche',{rayon:'ecriture',merge:'gomme'}),
+  it('p-regle','Règle de 30 cm, graduée des deux côtés',{rayon:'geometrie',merge:'regle30'}),
+  it('p-colle','Bâton de colle',{rayon:'ecriture',merge:'colle'}),
+  it('p-ciseaux','Paire de ciseaux',{rayon:'ecriture',merge:'ciseaux'}),
+  it('p-stylos','Stylos bille bleu, rouge, vert, noir',{qty:4,rayon:'ecriture',merge:'stylos-bille'}),
+  it('p-crayons','Crayons de papier HB et 4B',{qty:2,rayon:'ecriture',merge:'crayon-papier'}),
+  it('p-plume','Stylo plume + cartouches encre bleue',{rayon:'ecriture'}),
+  it('p-effaceur','Effaceur',{rayon:'ecriture'}),
+  it('p-surli','Surligneurs',{rayon:'ecriture',merge:'surligneurs'}),
+  it('p-taille','Taille-crayon',{rayon:'ecriture',merge:'taille-crayon'}),
+  it('p-portemine','Porte-mine 0,7 mm',{rayon:'ecriture'}),
+  it('p-equerre','Équerre',{rayon:'geometrie',merge:'equerre'}),
+  it('p-compas','Compas',{rayon:'geometrie',merge:'compas'}),
+  it('p-cc','Crayons de couleur',{rayon:'arts',merge:'crayons-couleur'}),
+  it('p-feutres','Feutres de couleur',{rayon:'arts',merge:'feutres'}),
+  it('p-canson','Pochette Canson à grains 24×32',{rayon:'arts'}),
+  it('p-calque','Papier calque',{rayon:'feuilles',merge:'calque'}),
+  it('p-milli','Papier millimétré',{rayon:'feuilles',merge:'millimetre'}),
+  it('p-feuilles','Feuilles simples et doubles perforées, 21×29,7, grands carreaux',{rayon:'feuilles'}),
+  it('p-chemise','Chemise cartonnée 21×29,7 à rabats',{rayon:'classement'}),
+  it('p-blouse','Blouse blanche en coton, marquée à son nom',{rayon:'sport',merge:'blouse',note:'Obligatoire en SVT et physique.'}),
+  it('p-feutres-tab','Gros feutres pour tableau',{qty:2,rayon:'ecriture'}),
+  it('p-ecouteurs','Écouteurs filaires, prise jack 3,5 mm',{note:'Demandés en commun et en technologie : une seule paire suffit.'})]},
+ {title:'Français',items:[
+  it('p-fr1','Grand classeur à couverture rigide',{rayon:'classement'}),
+  it('p-fr2','Grand classeur à couverture souple',{rayon:'classement'}),
+  it('p-fr3','Intercalaires',{qty:12,rayon:'classement'}),
+  it('p-fr4','Pochettes plastifiées perforées grand format',{rayon:'classement'}),
+  it('p-fr5','Cahier de brouillon petit format',{rayon:'cahiers'}),
+  it('p-fr6','Dictionnaire de poche (50 000 mots)',{note:'Déjà demandé en 6ᵉ — normalement à la maison.'}),
+  it('p-fr7',"Cahier d'exercices — environ 15 €",{rayon:'cahiers',note:'À prévoir ; souvent commandé par le prof à la rentrée.'})]},
+ {title:'Mathématiques',items:[
+  it('p-ma1','Cahiers bleus 24×32, grands carreaux, 96 p, sans spirale',{qty:2,rayon:'cahiers'}),
+  it('p-ma2','Protège-cahiers bleus',{qty:2,rayon:'cahiers'}),
+  it('p-ma3','Pochette à rabats et élastiques, grand format',{rayon:'classement'}),
+  it('p-ma4','Feuilles simples et doubles, petits carreaux, 21×29,7',{rayon:'feuilles'}),
+  it('p-ma5','Rapporteur transparent, degrés uniquement, lecture dans les deux sens (0 à 180°)',{rayon:'geometrie'})]},
+ {title:'Langues & latin — selon ses options',note:'Marquez « déjà » ce qu\'il ne prend pas pour le sortir de la liste.',items:[
+  it('p-ang','Anglais — cahier 24×32, grands carreaux, 96 p, couverture plastifiée',{rayon:'cahiers'}),
+  it('p-all','Allemand — cahier 24×32, grands carreaux, 96 p',{rayon:'cahiers',sugg:true,note:'Le cahier de 6ᵉ peut être repris.'}),
+  it('p-esp1','Espagnol — carnet de vocabulaire',{rayon:'cahiers',sugg:true}),
+  it('p-esp2','Espagnol — cahier 24×32, 100 p + protège-cahier transparent',{rayon:'cahiers',sugg:true}),
+  it('p-lat','Latin — grand cahier 48 p, 24×32, grands carreaux',{rayon:'cahiers',sugg:true,note:'Réutilisable en 4ᵉ et 3ᵉ.'})]},
+ {title:'Histoire-géo, EMC & EPI',items:[
+  it('p-hg1','Cahiers 24×32, grands carreaux, 96 p',{qty:2,rayon:'cahiers'}),
+  it('p-hg2','Cahier 24×32, grands carreaux, 96 p (EMC)',{rayon:'cahiers'}),
+  it('p-epi1','EPI — classeur souple',{rayon:'classement',sugg:true,note:'Déjà demandé en 6ᵉ.'}),
+  it('p-epi2','EPI — intercalaires',{qty:8,rayon:'classement',sugg:true,note:'Déjà demandé en 6ᵉ.'}),
+  it('p-epi3','EPI — pochettes transparentes',{rayon:'classement',sugg:true,note:'Déjà demandé en 6ᵉ.'})]},
+ {title:'Sciences & technologie',items:[
+  it('p-svt','SVT — grand cahier de TP 24×32, grands carreaux, 96 p',{rayon:'cahiers'}),
+  it('p-phy','Physique — cahier 24×32, 96 p, petits carreaux, neuf',{rayon:'cahiers'}),
+  it('p-tec','Technologie — porte-vues 100 pochettes / 200 vues',{rayon:'classement',note:"Utilisé jusqu'en 3ᵉ."})]},
+ {title:'Arts, musique & pastorale',note:"Matériel d'arts plastiques déjà demandé en 6ᵉ : on le garde et on le complète.",items:[
+  it('p-ap1','Arts plastiques — cahier 24×32',{rayon:'cahiers',sugg:true,note:"Pour aller jusqu'en 3ᵉ."}),
+  it('p-ap2','Arts plastiques — pochette de feuilles à dessin type Canson',{rayon:'arts'}),
+  it('p-ap3','Arts plastiques — petit carnet de croquis',{rayon:'arts',sugg:true}),
+  it('p-mus','Éducation musicale — cahier 24×32, 96 p',{rayon:'cahiers'}),
+  it('p-past','Pastorale — cahier grand format',{rayon:'cahiers',sugg:true,note:'Celui de 6ᵉ peut être repris.'})]},
+ {title:'Sport',items:[
+  it('p-tshirt','Tee-shirt EPS Saint-Esprit (rouge, collège)',{rayon:'sport',note:'Vendu au collège 10 € dès la première semaine — rien à acheter en magasin.'}),
+  it('p-short','Short de sport uni, marqué à son nom',{rayon:'sport',merge:'short'}),
+  it('p-sac','Sac de sport',{rayon:'sport',merge:'sac-sport'}),
+  it('p-gourde','Gourde personnelle',{rayon:'sport',merge:'gourde',note:'Obligatoire.'}),
+  it('p-training','Paire de training',{rayon:'sport',merge:'training'})]},
+ {title:'Bon à savoir',items:[
+  it('p-i1','Le mercredi 2 septembre, seulement le minimum',{info:true,note:'Agenda, trousse, cahier de brouillon, quelques feuilles dans une pochette — et un sac solide pour ramener les livres.'}),
+  it('p-i2','Livres et carnet de liaison',{info:true,note:"Jeu de livres papier en classe + version numérique à la maison. Carnet de liaison fourni par l'Institution."}),
+  it('p-i3','Liste également disponible sur scoleo.fr',{info:true})]}
+]},
+{key:'marius',name:'Marius',classe:'CE2',initial:'M',color:'#1F8A5F',sections:[
+ {title:'Tout est à apporter le jour de la rentrée',items:[
+  it('m-pv1','Porte-vues 120 vues — rouge',{rayon:'classement'}),
+  it('m-pv2','Porte-vues 60 vues — vert',{rayon:'classement'}),
+  it('m-pv3','Porte-vues 80 vues — bleu',{rayon:'classement'}),
+  it('m-agenda','Agenda 2026-2027',{merge:'agenda'}),
+  it('m-c1','Cahier Seyès 48 p, petit format, polypro — jaune',{rayon:'cahiers'}),
+  it('m-c2','Cahier Seyès 96 p, petit format, polypro — violet',{rayon:'cahiers'}),
+  it('m-c3','Cahier Seyès 96 p, petit format, polypro — bleu',{rayon:'cahiers'}),
+  it('m-c4','Cahier Seyès 96 p, 24×32, polypro — rouge',{rayon:'cahiers'}),
+  it('m-c5','Cahiers Seyès 96 p, 24×32, polypro — rose',{qty:2,rayon:'cahiers'}),
+  it('m-chem','Chemises à élastiques grand format — 1 bleue, 1 jaune, 1 verte',{qty:3,rayon:'classement'}),
+  it('m-ardoise','Ardoise Velleda + 4 feutres (bleu, vert, rouge, noir) + 1 chiffon',{note:"Feutres à renouveler dans l'année."}),
+  it('m-cc','Pochette de crayons de couleur',{rayon:'arts',merge:'crayons-couleur'}),
+  it('m-feutres','Pochette de feutres',{rayon:'arts',merge:'feutres'}),
+  it('m-trousse','Trousse',{rayon:'ecriture'}),
+  it('m-stylos','Stylos bille bleu, rouge, noir, vert',{qty:4,rayon:'ecriture',merge:'stylos-bille'}),
+  it('m-crayon','Crayon de papier HB',{rayon:'ecriture',merge:'crayon-papier'}),
+  it('m-surli','Surligneurs Stabilo',{qty:2,rayon:'ecriture',merge:'surligneurs'}),
+  it('m-gomme','Gomme',{rayon:'ecriture',merge:'gomme'}),
+  it('m-colle','Bâton de colle',{rayon:'ecriture',merge:'colle'}),
+  it('m-ciseaux','Ciseaux à bouts ronds',{rayon:'ecriture',merge:'ciseaux'}),
+  it('m-taille','Taille-crayon à réservoir',{rayon:'ecriture',merge:'taille-crayon'}),
+  it('m-regle','Règle de 30 cm',{rayon:'geometrie',merge:'regle30',note:'Ni métallique ni souple.'}),
+  it('m-equerre','Équerre',{rayon:'geometrie',merge:'equerre'}),
+  it('m-compas',"Compas Maped bloquant l'écartement",{rayon:'geometrie',merge:'compas'}),
+  it('m-mouchoirs','Boîte de mouchoirs en papier',{note:"À renouveler dans l'année."})]},
+ {title:"En plus, s'il est nouvel élève",note:"Uniquement pour les élèves qui arrivent dans l'école cette année.",items:[
+  it('m-n1','Cahier Seyès 96 p, 24×32, polypro — violet',{rayon:'cahiers',sugg:true}),
+  it('m-n2','Cahier Seyès de TP 48 p, 90 g, petit format — vert',{rayon:'cahiers',sugg:true}),
+  it('m-n3','Chemise rouge à élastiques, grand format',{rayon:'classement',sugg:true}),
+  it('m-n4','Cahier 96 p, 4 index, 24×32, polypro transparente',{rayon:'cahiers',sugg:true}),
+  it('m-n5','Porte-vues 30 vues — noir',{rayon:'classement',sugg:true})]},
+ {title:'À vérifier en rayon',items:[
+  it('m-i1','Ce qui est interdit',{info:true,note:'Pas de cartable à roulettes, pas de trousse métallique, pas de règle métallique ni souple, pas de cahier à spirale, blanc correcteur interdit.'}),
+  it('m-i2','Couleurs et formats',{info:true,note:"À respecter à la lettre. Si le cahier n'existe pas en polypro, prendre un protège-cahier de la couleur demandée."}),
+  it('m-i3','Tout marquer à son nom',{info:true,note:'Et couvrir solidement fichiers et livres, sans ruban adhésif sur les couvertures.'}),
+  it('m-i4',"Fichiers achetés par l'école",{info:true,note:'Facturés 41,90 € — ou 49,30 € avec le catéchisme.'}),
+  it('m-i5','Matériel pour gaucher',{info:true,note:'Ciseaux, taille-crayons… si besoin.'})]}
+]}];
+
+const ALL = KIDS.flatMap(k => k.sections.flatMap(s => s.items.map(i => ({...i, child:k.key}))));
+const BUYABLE = ALL.filter(i => !i.info);
+const kidOf = k => KIDS.find(x => x.key === k);
+
+/* ---------- état ---------- */
+let status = {}, custom = [], tab = 'tout', showHave = false, ready = false;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pool = () => [...BUYABLE, ...custom];
+
+/* ---------- synchro Supabase ---------- */
+let saveTimer = null;
+const dot = document.getElementById('dot');
+const setDot = c => { dot.className = 'dot ' + c; };
+
+async function load(){
+  try{
+    const { data, error } = await sb.from('courses').select('data').eq('id', ROW_ID).single();
+    if(error) throw error;
+    apply(data?.data);
+    ready = true; setDot('ok'); render();
+  }catch(e){
+    console.error(e); ready = true; setDot('off'); render();
+  }
+}
+function apply(d){
+  if(!d || typeof d !== 'object') return;
+  status = d.status || {};
+  custom = Array.isArray(d.custom) ? d.custom : [];
+}
+function save(){
+  if(!ready) return;
+  setDot('saving');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try{
+      const { error } = await sb.from('courses')
+        .update({ data:{ status, custom, by: CLIENT }, updated_at:new Date().toISOString() })
+        .eq('id', ROW_ID);
+      if(error) throw error;
+      setDot('ok');
+    }catch(e){ console.error(e); setDot('off'); }
+  }, 350);
+}
+sb.channel('courses-' + ROW_ID)
+  .on('postgres_changes', { event:'UPDATE', schema:'public', table:'courses', filter:'id=eq.' + ROW_ID }, p => {
+    const d = p.new?.data;
+    if(!d || d.by === CLIENT) return;
+    apply(d); render(); setDot('ok');
+  })
+  .subscribe();
+setInterval(async () => {
+  if(document.hidden || !ready) return;
+  try{
+    const { data } = await sb.from('courses').select('data').eq('id', ROW_ID).single();
+    if(data?.data && data.data.by !== CLIENT){ apply(data.data); render(); }
+    setDot('ok');
+  }catch(e){ setDot('off'); }
+}, 20000);
+
+/* ---------- rendu ---------- */
+function groupsByRayon(){
+  const map = new Map();
+  pool().forEach(i => {
+    const key = i.merge || i.id;
+    if(!map.has(key)) map.set(key, { key, label:i.label, rayon:i.rayon, qty:0, ids:[], kids:[], notes:[], sugg:true, custom:i.custom });
+    const g = map.get(key);
+    g.qty += i.qty; g.ids.push(i.id);
+    if(!g.kids.includes(i.child)) g.kids.push(i.child);
+    if(i.note && !g.notes.includes(i.note)) g.notes.push(i.note);
+    if(!i.sugg) g.sugg = false;
+    if(i.merge && g.label.length > i.label.length) g.label = i.label;
+  });
+  return RAYONS.map(([key,label]) => ({ key, label, items:[...map.values()].filter(g => g.rayon === key) })).filter(s => s.items.length);
+}
+
+function rowHtml(g, showKids){
+  const st = g.ids.map(id => status[id]);
+  const done = st.every(s => s === 'done');
+  const have = st.every(s => s === 'have');
+  if(have && !showHave) return '';
+  const kids = showKids ? '<div class="kids">' + g.kids.map(c => {
+      const k = kidOf(c);
+      return '<span class="kid" style="background:' + (k ? k.color : '#8892A4') + '">' + (k ? k.initial : '+') + '</span>';
+    }).join('') + '</div>' : '';
+  const btn = g.custom
+    ? '<button class="have-btn" data-act="del" data-ids="' + g.ids.join(',') + '">suppr</button>'
+    : '<button class="have-btn" data-act="have" data-ids="' + g.ids.join(',') + '">' + (have ? 'reprendre' : 'déjà') + '</button>';
+  return '<li class="row' + (done ? ' done' : '') + '">' +
+    '<button class="box' + (done ? ' on' : '') + '" data-act="tog" data-ids="' + g.ids.join(',') + '">' + (done ? '✓' : '') + '</button>' +
+    '<div class="body" data-act="tog" data-ids="' + g.ids.join(',') + '">' +
+      '<div class="lbl">' + (g.qty > 1 ? '<span class="qty">' + g.qty + '</span>' : '') + esc(g.label) +
+      (g.sugg ? '<span class="pill">option</span>' : '') + '</div>' +
+      g.notes.map(n => '<div class="note">' + esc(n) + '</div>').join('') +
+    '</div>' + kids + btn + '</li>';
+}
+
+function render(){
+  /* onglets */
+  document.getElementById('tabs').innerHTML =
+    ['<button class="tab' + (tab === 'tout' ? ' on' : '') + '" data-tab="tout" style="--c:#16233d"><span class="tab-n">Tout</span><span class="tab-s">par rayon</span></button>']
+    .concat(KIDS.map(k => '<button class="tab' + (tab === k.key ? ' on' : '') + '" data-tab="' + k.key + '" style="--c:' + k.color + '"><span class="tab-n">' + k.name + '</span><span class="tab-s">' + k.classe + '</span></button>')).join('');
+  const kid = kidOf(tab);
+  document.documentElement.style.setProperty('--accent', kid ? kid.color : '#16233d');
+
+  /* compteurs */
+  const act = pool().filter(i => status[i.id] !== 'have');
+  const done = act.filter(i => status[i.id] === 'done').length;
+  const left = act.length - done;
+  const haveN = pool().filter(i => status[i.id] === 'have').length;
+  document.getElementById('barFill').style.width = (act.length ? done / act.length * 100 : 0) + '%';
+  document.getElementById('count').innerHTML =
+    '<span><strong>' + left + '</strong> ' + (left > 1 ? 'articles à prendre' : 'article à prendre') + '</span>' +
+    (haveN ? '<button class="link" data-act="toghave">' + (showHave ? 'masquer' : 'voir') + ' le déjà-là (' + haveN + ')</button>' : '');
+
+  /* corps */
+  let html = '';
+  if(tab === 'tout'){
+    groupsByRayon().forEach(sec => {
+      const rows = sec.items.map(g => rowHtml(g, true)).join('');
+      if(!rows) return;
+      const n = sec.items.filter(g => !g.ids.every(id => status[id] === 'done') && !g.ids.every(id => status[id] === 'have')).length;
+      html += '<section class="card"><h2>' + sec.label + '<span class="tally">' + n + '</span></h2><ul>' + rows + '</ul></section>';
+    });
+  }else{
+    kid.sections.forEach(sec => {
+      const infos = sec.items.filter(i => i.info);
+      const gs = sec.items.filter(i => !i.info).map(i => ({ key:i.id, label:i.label, qty:i.qty, ids:[i.id], kids:[kid.key], notes:i.note ? [i.note] : [], sugg:i.sugg }));
+      const rows = gs.map(g => rowHtml(g, false)).join('');
+      if(!rows && !infos.length) return;
+      const n = gs.filter(g => status[g.ids[0]] !== 'done' && status[g.ids[0]] !== 'have').length;
+      html += '<section class="card"><h2>' + esc(sec.title) + (gs.length ? '<span class="tally">' + n + '</span>' : '') + '</h2>' +
+        (sec.note ? '<p class="sec-note">' + esc(sec.note) + '</p>' : '') +
+        (rows ? '<ul>' + rows + '</ul>' : '') +
+        infos.map(i => '<div class="info"><div class="info-t">' + esc(i.label) + '</div>' + (i.note ? '<div class="info-n">' + esc(i.note) + '</div>' : '') + '</div>').join('') +
+        '</section>';
+    });
+    const mine = custom.filter(c => c.child === kid.key);
+    if(mine.length) html += '<section class="card"><h2>Ajouts</h2><ul>' +
+      mine.map(c => rowHtml({ key:c.id, label:c.label, qty:1, ids:[c.id], kids:[kid.key], notes:[], custom:true }, false)).join('') + '</ul></section>';
+  }
+  const perso = custom.filter(c => c.child === 'perso');
+  if(tab === 'tout' && perso.length === 0 && !html) html = '<section class="card"><h2>Rien à afficher</h2><p class="sec-note">Tout est coché ou rangé dans « déjà à la maison ».</p></section>';
+  document.getElementById('main').innerHTML = html;
+  document.getElementById('draft').placeholder = tab === 'tout' ? 'Ajouter à la liste de courses…' : 'Ajouter pour ' + kid.name + '…';
+}
+
+/* ---------- interactions ---------- */
+document.body.addEventListener('click', e => {
+  const tabBtn = e.target.closest('[data-tab]');
+  if(tabBtn){ tab = tabBtn.dataset.tab; render(); return; }
+  const el = e.target.closest('[data-act]');
+  const menu = document.getElementById('menu');
+  if(!e.target.closest('#menu') && !e.target.closest('#menuBtn')) menu.hidden = true;
+  if(!el) return;
+  const ids = (el.dataset.ids || '').split(',').filter(Boolean);
+  if(el.dataset.act === 'tog'){
+    const all = ids.every(id => status[id] === 'done');
+    ids.forEach(id => { if(all) delete status[id]; else status[id] = 'done'; });
+    save(); render();
+  }
+  if(el.dataset.act === 'have'){
+    const all = ids.every(id => status[id] === 'have');
+    ids.forEach(id => { if(all) delete status[id]; else status[id] = 'have'; });
+    save(); render();
+  }
+  if(el.dataset.act === 'del'){
+    custom = custom.filter(c => !ids.includes(c.id));
+    ids.forEach(id => delete status[id]);
+    save(); render();
+  }
+  if(el.dataset.act === 'toghave'){ showHave = !showHave; render(); }
+});
+
+document.getElementById('menuBtn').onclick = () => {
+  const m = document.getElementById('menu'); m.hidden = !m.hidden;
+};
+document.getElementById('menu').addEventListener('click', e => {
+  const b = e.target.closest('[data-menu]'); if(!b) return;
+  const a = b.dataset.menu;
+  if(a === 'uncheck') Object.keys(status).forEach(k => { if(status[k] === 'done') delete status[k]; });
+  if(a === 'clearhave') Object.keys(status).forEach(k => { if(status[k] === 'have') delete status[k]; });
+  if(a === 'reset'){ if(!confirm('Repartir de zéro ?')) return; status = {}; custom = []; }
+  document.getElementById('menu').hidden = true;
+  save(); render();
+});
+
+function add(){
+  const inp = document.getElementById('draft');
+  const label = inp.value.trim(); if(!label) return;
+  custom.push({ id:'x' + Date.now() + Math.floor(Math.random()*99), label, qty:1, rayon:'divers', child: tab === 'tout' ? 'perso' : tab, custom:true });
+  inp.value = ''; save(); render();
+}
+document.getElementById('addBtn').onclick = add;
+document.getElementById('draft').addEventListener('keydown', e => { if(e.key === 'Enter') add(); });
+
+render();
+load();
+</script>
+</body>
+</html>
